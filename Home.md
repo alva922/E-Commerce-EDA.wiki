@@ -22,7 +22,7 @@ df.info()
 <class 'pandas.core.frame.DataFrame'>
 RangeIndex: 550068 entries, 0 to 550067
 Data columns (total 12 columns):
- #   Column                      Non-Null Count   Dtype  
+    Column                      Non-Null Count   Dtype  
 ---  ------                      --------------   -----  
  0   User_ID                     550068 non-null  int64  
  1   Product_ID                  550068 non-null  object 
@@ -62,9 +62,9 @@ df.fillna(0, inplace=True) # Re-check N/A was replaced with 0.
 * Group by User ID:
 purchases = df.groupby(['User_ID']).sum().reset_index()
 
-#purchases.head()
+purchases.head()
 
-#df[df['User_ID'] == 1000001]
+df[df['User_ID'] == 1000001]
 
 purchase_by_age = df.groupby('Age')['Purchase'].mean().reset_index()
 
@@ -103,10 +103,10 @@ plt.hist(purchase_by_age['Purchase'])
 
 ![ecom_purchase](https://github.com/alva922/E-Commerce-EDA/assets/102867612/ec0d9eea-462a-47f6-b3d4-1f5a20368c3d)
 
-# Grouping by gender and age
+* Grouping by gender and age
 age_and_gender = df.groupby('Age')['Gender'].count().reset_index()
 gender = df.groupby('Gender')['Age'].count().reset_index()
-# Plot distribution
+* Plot distribution
 plt.figure(figsize=(12,9))
 plt.pie(age_and_gender['Gender'], labels=age_and_gender['Age'],autopct='%d%%', colors=['cyan', 'steelblue','peru','blue','yellowgreen','salmon','#0040FF'],textprops={'fontsize': 16})
 plt.axis('equal')
@@ -115,7 +115,7 @@ plt.show()
 
 ![ecom_agepie](https://github.com/alva922/E-Commerce-EDA/assets/102867612/827d2eb0-89d3-4fcd-bde0-d54b52a557f1)
 
-# Plot gender distribution
+* Plot gender distribution
 plt.figure(figsize=(12,9))
 plt.pie(gender['Age'], labels=gender['Gender'],autopct='%d%%', colors=['salmon','steelblue'],textprops={'fontsize': 16})
 plt.axis('equal')
@@ -124,9 +124,9 @@ plt.show()
 
 ![ecom_gender](https://github.com/alva922/E-Commerce-EDA/assets/102867612/d4edc0e9-cb7d-4f2d-a1bb-b70f396037b2)
 
-# Group by occupation:
+* Group by occupation:
 occupation = df.groupby('Occupation')['Purchase'].mean().reset_index()
-# Plot bar chart with line plot:
+* Plot bar chart with line plot:
 sns.set(style="white", rc={"lines.linewidth": 3})
 fig, ax1 = plt.subplots(figsize=(12,9))
 sns.barplot(x=occupation['Occupation'],y=occupation['Purchase'],color='#004488',ax=ax1)
@@ -138,11 +138,11 @@ sns.set()
 
 ![ecom_occupation](https://github.com/alva922/E-Commerce-EDA/assets/102867612/ea3c4e8a-e632-4518-91c3-045460735a51)
 
-# Group by product ID
+* Group by product ID
 product = df.groupby('Product_ID')['Purchase'].count().reset_index()
 product.rename(columns={'Purchase':'Count'},inplace=True)
 product_sorted = product.sort_values('Count',ascending=False)
-# Plot line plot
+* Plot line plot
 plt.figure(figsize=(12,6))
 plt.plot(product_sorted['Product_ID'][:10], product_sorted['Count'][:10], linestyle='-', color='green', marker='o',lw=4,markersize=12)
 plt.title("Best-selling Products", fontsize='20')
@@ -150,9 +150,9 @@ plt.xlabel('Product ID', fontsize='18')
 plt.ylabel('Products Sold', fontsize='18')
 plt.show()
 ![ecom_bestsellingproducts](https://github.com/alva922/E-Commerce-EDA/assets/102867612/7f6b85f4-6f6c-4f42-9a72-4f88892ab953)
-# Group by Age vs Purchase:
+* Group by Age vs Purchase:
 occupation = df.groupby('Age')['Purchase'].mean().reset_index()
-# Plot bar chart with line plot:
+* Plot bar chart with line plot:
 sns.set(style="white", rc={"lines.linewidth": 3})
 fig, ax1 = plt.subplots(figsize=(12,9))
 sns.barplot(x=occupation['Age'],y=occupation['Purchase'],color='#004488',ax=ax1)
@@ -163,7 +163,7 @@ plt.show()
 sns.set()
 ![ecom_purchase_age](https://github.com/alva922/E-Commerce-EDA/assets/102867612/7d96322a-7c94-4ea4-be6d-360543eef9e8)
 occupation = df.groupby('Gender')['Purchase'].mean().reset_index()
-# Plot bar chart with line plot:
+* Plot bar chart with line plot:
 sns.set(style="white", rc={"lines.linewidth": 3})
 fig, ax1 = plt.subplots(figsize=(8,6))
 sns.barplot(x=occupation['Gender'],y=occupation['Purchase'],color='#004488',ax=ax1)
